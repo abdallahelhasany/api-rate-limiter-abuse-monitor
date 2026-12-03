@@ -32,10 +32,14 @@ class ResolveApiIdentity
                 ], 401, ['WWW-Authenticate' => 'Bearer']);
             }
 
-            $apiKey->forceFill([
-                'last_used_at' => now(),
-                'last_used_ip' => $request->ip(),
-            ])->save();
+            // Touch the key at most once a minute: a write per request would
+            // turn every API call into two writes.
+            if ($apiKey->last_used_at === null || $apiKey->last_used_at->diffInSeconds(now()) >= 60) {
+                $apiKey->forceFill([
+                    'last_used_at' => now(),
+                    'last_used_ip' => $request->ip(),
+                ])->saveQuietly();
+            }
 
             $request->attributes->set('api_key', $apiKey);
             $request->attributes->set('rate_user', $apiKey->user);
