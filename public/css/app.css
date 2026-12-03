@@ -182,3 +182,18 @@ pre.code-block code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monos
   .usage-right{text-align:left}
   .footer-inner{flex-direction:column;gap:4px}
 }
+
+/* Mobile (phone) layout */
+@media (max-width:640px){
+ .shell{padding:0 16px}
+ .topbar-inner{height:auto;flex-wrap:wrap;gap:8px 16px;padding-top:10px;padding-bottom:10px}
+ .nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}
+ .nav a{white-space:nowrap}
+ .card{padding:18px}
+ .page-head{flex-wrap:wrap}
+ .code{word-break:break-all}
+ table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .btn{min-height:42px}
+ input,select,textarea{font-size:16px}
+ pre,.code{overflow-x:auto;max-width:100%}
+}
