@@ -57,5 +57,5 @@
         <span>Laravel {{ app()->version() }} · PHP {{ PHP_VERSION }}</span>
     </div>
 </footer>
-</body>
+<script>document.querySelectorAll("table").forEach(function(t){var h=[].map.call(t.querySelectorAll("thead th"),function(x){return x.textContent.trim()});t.querySelectorAll("tbody tr").forEach(function(r){[].forEach.call(r.children,function(c,i){if(h[i])c.setAttribute("data-label",h[i])})});t.classList.add("stackable")})</script></body>
 </html>
