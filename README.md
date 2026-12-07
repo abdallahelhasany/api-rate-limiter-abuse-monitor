@@ -147,7 +147,7 @@ Each `(identity, type)` pair has a 15-minute cooldown, so a sustained incident p
 php artisan test
 ```
 
-42 tests cover: under and over the limit, header values, window reset, plan differences, per-group isolation, invalid/revoked/expired keys, hashed storage, user-scoped buckets, the anonymous IP fallback, counter atomicity, abuse spikes and blocked bursts, cooldowns, the scan command, dashboard access control, plan editing, key issuing and revocation, and the demo endpoints.
+49 tests cover: under and over the limit, header values, window reset, plan differences, per-group isolation, invalid/revoked/expired keys, hashed storage, user-scoped buckets, the anonymous IP fallback, counter atomicity, abuse spikes and blocked bursts, cooldowns, the scan command, dashboard access control, plan editing, key issuing and revocation, the demo endpoints, and both maintenance commands: which counters and logs survive a prune, that only resolved flags are deleted, and a reset scoped to one identity or one group.
 
 A real concurrency check runs against the built-in server with eight workers:
 
